@@ -9,7 +9,7 @@ Public, read-only **Model Context Protocol (MCP)** server and **Agent Skill** fo
 Query structured, verifiable data from Chilean asset and interest declarations (**Ley 20.880 / InfoProbidad**), cross-referenced with **Mercado Público (ChileCompra)** purchase orders and **Servel** electoral campaign filings — directly from **Claude, ChatGPT, Gemini CLI, Cursor, VS Code, Codex**, or any MCP-compatible client.
 
 - **Public MCP endpoint (Streamable HTTP):** `https://mcp.estadoclaro.cl/mcp`
-- **Authentication:** None (public read-only, no API key required)
+- **Authentication:** OAuth 2.1 (PKCE + Dynamic Client Registration) with a free [EstadoClaro](https://estadoclaro.cl) account — 1-click sign-in on Claude, ChatGPT, Cursor, Claude Code, and Gemini CLI
 - **Data coverage:** 18,900+ Ley 20.880 declarants, 8 curated public offices, 345 municipal reports (*Informes Comunales*), weekly transparency feed
 - **Underlying data license:** CC BY 4.0 — Consejo para la Transparencia y Contraloría General de la República
 
@@ -27,7 +27,7 @@ Add as a custom remote MCP connector with URL:
 ```text
 https://mcp.estadoclaro.cl/mcp
 ```
-Authentication: **None** (public read-only).
+Authentication: **OAuth 2.1** — your client automatically discovers `/.well-known/oauth-protected-resource`, registers dynamically, and opens `https://estadoclaro.cl/oauth/consent` to sign in with your free EstadoClaro account.
 
 ### Gemini CLI
 Install as a Gemini CLI extension (bundles the remote MCP + context instructions):
@@ -93,15 +93,14 @@ All 6 tools carry `readOnlyHint: true`, `idempotentHint: true`, and `openWorldHi
 
 ## Verification & Limits
 
-Verify the live endpoint at any time:
+Verify the live endpoint and OAuth 2.1 discovery metadata at any time:
 ```bash
 curl -s https://mcp.estadoclaro.cl/health
-curl -s -X POST https://mcp.estadoclaro.cl/mcp \
-  -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+curl -s https://mcp.estadoclaro.cl/.well-known/oauth-protected-resource
 ```
 
-- **Rate limit:** 60 POST requests/minute per IP (`429` with `Retry-After: 60`).
+- **Authentication:** OAuth 2.1 (RFC 9728 + Dynamic Client Registration) via EstadoClaro's Supabase Auth OAuth Server; read-only MCP tokens cannot modify your EstadoClaro account or read web portal conversations.
+- **Rate limit:** 60 POST requests/minute per authenticated account (`429` with `Retry-After: 60`).
 - **Batch size:** Up to 10 JSON-RPC messages per request.
 - **Transport:** Streamable HTTP (`POST /mcp` or `POST /`; `GET /mcp` returns `405` as no server-push SSE stream is opened).
 - **Edge caching:** Deterministic read routes are cached at the Cloudflare edge (6 h on detail lookups, 1 h on search and weekly feed).

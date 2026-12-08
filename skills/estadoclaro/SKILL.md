@@ -9,8 +9,8 @@ Use this skill whenever the user asks about Chilean public officials' asset and 
 
 ## Data Access
 
-### 1. Preferred: Public MCP Server (no authentication required)
-Endpoint (Streamable HTTP): `https://mcp.estadoclaro.cl/mcp`
+### 1. Preferred: Hosted MCP Server (OAuth 2.1 with free EstadoClaro account)
+Endpoint (Streamable HTTP): `https://mcp.estadoclaro.cl/mcp` (standard MCP OAuth 2.1 with RFC 9728 discovery and Dynamic Client Registration via `https://estadoclaro.cl/oauth/consent`).
 
 Available read-only tools:
 - `buscar_autoridades(query, limit?)` — Search current officials, former officials, and other Ley 20.880 declarants by name, office, institution, or comuna. Returns canonical `slug` values.
@@ -38,7 +38,7 @@ Every public page on EstadoClaro also serves clean Markdown via `Accept: text/ma
 1. **Resolve identity first**: Call `buscar_autoridades` before `ficha_autoridad`; never guess a `slug`.
 2. **Verify comuna slugs**: If a comuna name has spaces or accents (e.g. Ñuñoa → `nunoa`, Viña del Mar → `vina-del-mar`), confirm against `estadoclaro://comunas` if needed.
 3. **Check cutoff & definitions**: Call `metodologia_y_fuentes` when quoting net wealth, UF deflation, or comparing periods so the exact artifact date and glossary version are cited.
-4. **Respect rate limits**: The public endpoint allows 60 POST requests/minute per IP and caches responses at the edge. Prefer targeted lookups over broad loops.
+4. **Respect rate limits**: The hosted endpoint allows 60 POST requests/minute per authenticated account and caches responses at the edge. Prefer targeted lookups over broad loops.
 
 ## Mandatory Reporting Guardrails
 
