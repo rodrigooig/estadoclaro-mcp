@@ -1,5 +1,9 @@
 # EstadoClaro MCP Server & Agent Skill
 
+[![EstadoClaro MCP connector on Glama](https://glama.ai/mcp/connectors/io.github.rodrigooig/estadoclaro-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.rodrigooig/estadoclaro-mcp)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.rodrigooig%2Festadoclaro--mcp-0757D2)](https://registry.modelcontextprotocol.io/v0/servers?search=estadoclaro)
+[![skills.sh](https://img.shields.io/badge/skills.sh-estadoclaro-041F38)](https://www.skills.sh/rodrigooig/estadoclaro-mcp/estadoclaro)
+
 Public, read-only **Model Context Protocol (MCP)** server and **Agent Skill** for **[EstadoClaro](https://estadoclaro.cl)** — Chile's independent public transparency platform.
 
 Query structured, verifiable data from Chilean asset and interest declarations (**Ley 20.880 / InfoProbidad**), cross-referenced with **Mercado Público (ChileCompra)** purchase orders and **Servel** electoral campaign filings — directly from **Claude, ChatGPT, Gemini CLI, Cursor, VS Code, Codex**, or any MCP-compatible client.
