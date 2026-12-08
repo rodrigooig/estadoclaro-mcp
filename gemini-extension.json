@@ -1,0 +1,11 @@
+{
+  "name": "estadoclaro",
+  "version": "1.0.0",
+  "description": "Public read-only MCP server for Chilean asset and interest declarations (Ley 20.880), Mercado Público procurement cross-references, and Servel campaign filings.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "estadoclaro": {
+      "httpUrl": "https://mcp.estadoclaro.cl/mcp"
+    }
+  }
+}

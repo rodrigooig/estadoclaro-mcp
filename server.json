@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rodrigooig/estadoclaro-mcp",
+  "title": "EstadoClaro — Chile Public Transparency & Asset Declarations",
+  "description": "Read-only MCP for Chilean asset declarations (Ley 20.880), Mercado Público & Servel campaign data.",
+  "version": "1.0.0",
+  "websiteUrl": "https://estadoclaro.cl",
+  "repository": {
+    "url": "https://github.com/rodrigooig/estadoclaro-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://estadoclaro.cl/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://estadoclaro.cl/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.estadoclaro.cl/mcp"
+    }
+  ]
+}
